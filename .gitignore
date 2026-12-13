@@ -1,0 +1,24 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies / caches
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+.expo/
+
+# editors / OS / tools
+.DS_Store
+.idea/
+.vscode/
+.claude/
+
+# third-party datasets (Food.com from Kaggle) and generated training splits
+backend/ml_data/
+backend/apps/recommendations/ml/data/generated/
+
+# coursework documents (personal data, large files)
+docs/coursework/

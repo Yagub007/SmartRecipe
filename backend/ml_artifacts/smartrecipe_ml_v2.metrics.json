@@ -1,0 +1,1355 @@
+{
+  "model_id": "smartrecipe-ml-v2-6bbebac0",
+  "created_at": "2026-11-25T11:39:14+00:00",
+  "seed": 42,
+  "mode": "full",
+  "sklearn": "1.9.1",
+  "training_seconds": 322.3,
+  "stages_seconds": {
+    "intent": 104.4,
+    "data": 2.2,
+    "ranker": 215.3,
+    "total": 322.3
+  },
+  "intent": {
+    "dataset": {
+      "train": 4880,
+      "test_augmented": 1200,
+      "test_handwritten": 79
+    },
+    "test_handwritten": {
+      "size": 79,
+      "rules": {
+        "categories": {
+          "micro_precision": 0.9815,
+          "micro_recall": 0.8154,
+          "micro_f1": 0.8908,
+          "macro_precision": 0.9932,
+          "macro_recall": 0.7895,
+          "macro_f1": 0.8717,
+          "subset_accuracy": 0.8354,
+          "per_label_f1": {
+            "breakfast": 0.857,
+            "main": 0.909,
+            "soup": 0.923,
+            "salad": 0.889,
+            "side": 1.0,
+            "snack": 0.667,
+            "dessert": 0.857
+          }
+        },
+        "diets": {
+          "micro_precision": 1.0,
+          "micro_recall": 0.6744,
+          "micro_f1": 0.8056,
+          "macro_precision": 1.0,
+          "macro_recall": 0.7085,
+          "macro_f1": 0.8182,
+          "subset_accuracy": 0.8228,
+          "per_label_f1": {
+            "no_dairy": 0.667,
+            "lactose_free": 0.8,
+            "gluten_free": 0.833,
+            "vegan": 0.625,
+            "vegetarian": 0.857,
+            "no_eggs": 1.0,
+            "no_nuts": 0.8,
+            "no_fish": 0.8,
+            "no_seafood": 0.8,
+            "no_soy": 1.0
+          }
+        },
+        "prefs": {
+          "micro_precision": 1.0,
+          "micro_recall": 0.6216,
+          "micro_f1": 0.7667,
+          "macro_precision": 0.8571,
+          "macro_recall": 0.534,
+          "macro_f1": 0.6563,
+          "subset_accuracy": 0.8228,
+          "per_label_f1": {
+            "ситне": 0.8,
+            "легке": 0.8,
+            "швидко": 0.727,
+            "просто": 0.8,
+            "корисне": 0.8,
+            "солодке": 0.667
+          }
+        },
+        "time_accuracy": 1.0,
+        "servings_accuracy": 0.9241
+      },
+      "ml": {
+        "categories": {
+          "micro_precision": 0.9692,
+          "micro_recall": 0.9692,
+          "micro_f1": 0.9692,
+          "macro_precision": 0.9886,
+          "macro_recall": 0.9719,
+          "macro_f1": 0.9792,
+          "subset_accuracy": 0.9494,
+          "per_label_f1": {
+            "breakfast": 1.0,
+            "main": 0.958,
+            "soup": 0.963,
+            "salad": 1.0,
+            "side": 1.0,
+            "snack": 1.0,
+            "dessert": 0.933
+          }
+        },
+        "diets": {
+          "micro_precision": 0.9773,
+          "micro_recall": 1.0,
+          "micro_f1": 0.9885,
+          "macro_precision": 0.9917,
+          "macro_recall": 1.0,
+          "macro_f1": 0.9957,
+          "subset_accuracy": 0.9873,
+          "per_label_f1": {
+            "no_dairy": 1.0,
+            "lactose_free": 1.0,
+            "gluten_free": 1.0,
+            "vegan": 0.957,
+            "vegetarian": 1.0,
+            "no_eggs": 1.0,
+            "no_nuts": 1.0,
+            "no_fish": 1.0,
+            "no_seafood": 1.0,
+            "no_soy": 1.0
+          }
+        },
+        "prefs": {
+          "micro_precision": 1.0,
+          "micro_recall": 0.8108,
+          "micro_f1": 0.8955,
+          "macro_precision": 0.8571,
+          "macro_recall": 0.6893,
+          "macro_f1": 0.7594,
+          "subset_accuracy": 0.9114,
+          "per_label_f1": {
+            "ситне": 0.941,
+            "легке": 0.941,
+            "швидко": 0.833,
+            "просто": 1.0,
+            "корисне": 0.8,
+            "солодке": 0.8
+          }
+        },
+        "time_accuracy": 1.0,
+        "servings_accuracy": 1.0
+      },
+      "rules+ml": {
+        "categories": {
+          "micro_precision": 0.9697,
+          "micro_recall": 0.9846,
+          "micro_f1": 0.9771,
+          "macro_precision": 0.9886,
+          "macro_recall": 0.9898,
+          "macro_f1": 0.9888,
+          "subset_accuracy": 0.962,
+          "per_label_f1": {
+            "breakfast": 1.0,
+            "main": 0.958,
+            "soup": 0.963,
+            "salad": 1.0,
+            "side": 1.0,
+            "snack": 1.0,
+            "dessert": 1.0
+          }
+        },
+        "diets": {
+          "micro_precision": 0.9773,
+          "micro_recall": 1.0,
+          "micro_f1": 0.9885,
+          "macro_precision": 0.9917,
+          "macro_recall": 1.0,
+          "macro_f1": 0.9957,
+          "subset_accuracy": 0.9873,
+          "per_label_f1": {
+            "no_dairy": 1.0,
+            "lactose_free": 1.0,
+            "gluten_free": 1.0,
+            "vegan": 0.957,
+            "vegetarian": 1.0,
+            "no_eggs": 1.0,
+            "no_nuts": 1.0,
+            "no_fish": 1.0,
+            "no_seafood": 1.0,
+            "no_soy": 1.0
+          }
+        },
+        "prefs": {
+          "micro_precision": 1.0,
+          "micro_recall": 0.8108,
+          "micro_f1": 0.8955,
+          "macro_precision": 0.8571,
+          "macro_recall": 0.6893,
+          "macro_f1": 0.7594,
+          "subset_accuracy": 0.9114,
+          "per_label_f1": {
+            "ситне": 0.941,
+            "легке": 0.941,
+            "швидко": 0.833,
+            "просто": 1.0,
+            "корисне": 0.8,
+            "солодке": 0.8
+          }
+        },
+        "time_accuracy": 1.0,
+        "servings_accuracy": 1.0
+      }
+    },
+    "test_augmented": {
+      "size": 1200,
+      "rules": {
+        "categories": {
+          "micro_precision": 0.9,
+          "micro_recall": 0.3998,
+          "micro_f1": 0.5537,
+          "macro_precision": 0.9261,
+          "macro_recall": 0.4242,
+          "macro_f1": 0.5679,
+          "subset_accuracy": 0.5283,
+          "per_label_f1": {
+            "breakfast": 0.492,
+            "main": 0.488,
+            "soup": 0.498,
+            "salad": 0.723,
+            "side": 0.806,
+            "snack": 0.55,
+            "dessert": 0.418
+          }
+        },
+        "diets": {
+          "micro_precision": 1.0,
+          "micro_recall": 0.4133,
+          "micro_f1": 0.5848,
+          "macro_precision": 1.0,
+          "macro_recall": 0.4081,
+          "macro_f1": 0.5643,
+          "subset_accuracy": 0.6292,
+          "per_label_f1": {
+            "no_dairy": 0.699,
+            "lactose_free": 0.264,
+            "gluten_free": 0.579,
+            "vegan": 0.588,
+            "vegetarian": 0.748,
+            "no_eggs": 0.51,
+            "no_nuts": 0.37,
+            "no_fish": 0.475,
+            "no_seafood": 0.683,
+            "no_soy": 0.727
+          }
+        },
+        "prefs": {
+          "micro_precision": 1.0,
+          "micro_recall": 0.4508,
+          "micro_f1": 0.6214,
+          "macro_precision": 1.0,
+          "macro_recall": 0.4444,
+          "macro_f1": 0.6066,
+          "subset_accuracy": 0.6817,
+          "per_label_f1": {
+            "ситне": 0.756,
+            "легке": 0.474,
+            "швидко": 0.465,
+            "просто": 0.591,
+            "корисне": 0.753,
+            "гостре": 0.566,
+            "солодке": 0.642
+          }
+        },
+        "time_accuracy": 0.9058,
+        "servings_accuracy": 0.8117
+      },
+      "ml": {
+        "categories": {
+          "micro_precision": 1.0,
+          "micro_recall": 0.997,
+          "micro_f1": 0.9985,
+          "macro_precision": 1.0,
+          "macro_recall": 0.9976,
+          "macro_f1": 0.9988,
+          "subset_accuracy": 0.9975,
+          "per_label_f1": {
+            "breakfast": 1.0,
+            "main": 1.0,
+            "soup": 0.996,
+            "salad": 1.0,
+            "side": 0.996,
+            "snack": 1.0,
+            "dessert": 1.0
+          }
+        },
+        "diets": {
+          "micro_precision": 1.0,
+          "micro_recall": 0.9977,
+          "micro_f1": 0.9988,
+          "macro_precision": 1.0,
+          "macro_recall": 0.9976,
+          "macro_f1": 0.9988,
+          "subset_accuracy": 0.9983,
+          "per_label_f1": {
+            "no_dairy": 1.0,
+            "lactose_free": 1.0,
+            "gluten_free": 1.0,
+            "vegan": 1.0,
+            "vegetarian": 0.994,
+            "no_eggs": 1.0,
+            "no_nuts": 0.994,
+            "no_fish": 1.0,
+            "no_seafood": 1.0,
+            "no_soy": 1.0
+          }
+        },
+        "prefs": {
+          "micro_precision": 1.0,
+          "micro_recall": 0.9896,
+          "micro_f1": 0.9948,
+          "macro_precision": 1.0,
+          "macro_recall": 0.9893,
+          "macro_f1": 0.9946,
+          "subset_accuracy": 0.9933,
+          "per_label_f1": {
+            "ситне": 1.0,
+            "легке": 1.0,
+            "швидко": 1.0,
+            "просто": 1.0,
+            "корисне": 1.0,
+            "гостре": 0.98,
+            "солодке": 0.981
+          }
+        },
+        "time_accuracy": 0.9933,
+        "servings_accuracy": 0.9933
+      },
+      "rules+ml": {
+        "categories": {
+          "micro_precision": 0.9573,
+          "micro_recall": 0.997,
+          "micro_f1": 0.9768,
+          "macro_precision": 0.9596,
+          "macro_recall": 0.9976,
+          "macro_f1": 0.9752,
+          "subset_accuracy": 0.96,
+          "per_label_f1": {
+            "breakfast": 1.0,
+            "main": 1.0,
+            "soup": 0.996,
+            "salad": 1.0,
+            "side": 0.996,
+            "snack": 1.0,
+            "dessert": 0.835
+          }
+        },
+        "diets": {
+          "micro_precision": 1.0,
+          "micro_recall": 0.9977,
+          "micro_f1": 0.9988,
+          "macro_precision": 1.0,
+          "macro_recall": 0.9976,
+          "macro_f1": 0.9988,
+          "subset_accuracy": 0.9983,
+          "per_label_f1": {
+            "no_dairy": 1.0,
+            "lactose_free": 1.0,
+            "gluten_free": 1.0,
+            "vegan": 1.0,
+            "vegetarian": 0.994,
+            "no_eggs": 1.0,
+            "no_nuts": 0.994,
+            "no_fish": 1.0,
+            "no_seafood": 1.0,
+            "no_soy": 1.0
+          }
+        },
+        "prefs": {
+          "micro_precision": 1.0,
+          "micro_recall": 0.9896,
+          "micro_f1": 0.9948,
+          "macro_precision": 1.0,
+          "macro_recall": 0.9893,
+          "macro_f1": 0.9946,
+          "subset_accuracy": 0.9933,
+          "per_label_f1": {
+            "ситне": 1.0,
+            "легке": 1.0,
+            "швидко": 1.0,
+            "просто": 1.0,
+            "корисне": 1.0,
+            "гостре": 0.98,
+            "солодке": 0.981
+          }
+        },
+        "time_accuracy": 0.9958,
+        "servings_accuracy": 0.9933
+      }
+    },
+    "top_terms": {
+      "diets:no_dairy": [
+        "мол",
+        "моло",
+        "оло",
+        "лоч",
+        "олоч",
+        "молока"
+      ],
+      "diets:lactose_free": [
+        "тоз",
+        "кто",
+        "ктоз",
+        "лакт",
+        "акто",
+        "акт"
+      ],
+      "diets:gluten_free": [
+        "клейковини",
+        "без клейковини",
+        "ютен",
+        "юте",
+        "лют",
+        "люте"
+      ],
+      "diets:vegan": [
+        "пісне",
+        "еган",
+        "ега",
+        "вега",
+        "ган",
+        "инн"
+      ],
+      "diets:vegetarian": [
+        "без мʼяса",
+        "без мяса",
+        "мяса",
+        "щось безмʼясне",
+        "безмʼясне",
+        "мʼяс"
+      ],
+      "diets:no_eggs": [
+        "яйця",
+        "яєць",
+        "без яєць",
+        "яйця не",
+        "йця",
+        "яйц"
+      ],
+      "diets:no_nuts": [
+        "гор",
+        "горі",
+        "горіхи",
+        "орі",
+        "без арахісу",
+        "арахісу"
+      ],
+      "diets:no_fish": [
+        "без риби",
+        "рибу",
+        "риб",
+        "риби",
+        "на рибу",
+        "нічого рибного"
+      ],
+      "diets:no_seafood": [
+        "креветок",
+        "без креветок",
+        "морепродукти",
+        "без морепродуктів",
+        "морепродуктів",
+        "реп"
+      ],
+      "diets:no_soy": [
+        "сої",
+        "без сої",
+        "на сою",
+        "сою",
+        "соєвого",
+        "нічого соєвого"
+      ]
+    },
+    "tuning": {
+      "categories": {
+        "best_params": {
+          "C": 4.0,
+          "ngram_range": [
+            2,
+            4
+          ]
+        },
+        "best_cv_f1": 0.9966,
+        "configs": 18,
+        "folds": 5,
+        "table": [
+          {
+            "C": 4.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.9966,
+            "std": 0.0011
+          },
+          {
+            "C": 16.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.9966,
+            "std": 0.0011
+          },
+          {
+            "C": 2.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.9965,
+            "std": 0.0012
+          },
+          {
+            "C": 1.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.9964,
+            "std": 0.0013
+          },
+          {
+            "C": 8.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.9964,
+            "std": 0.0012
+          },
+          {
+            "C": 32.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.9964,
+            "std": 0.001
+          },
+          {
+            "C": 32.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9961,
+            "std": 0.0013
+          },
+          {
+            "C": 8.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9959,
+            "std": 0.0015
+          },
+          {
+            "C": 4.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9957,
+            "std": 0.0016
+          },
+          {
+            "C": 2.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9956,
+            "std": 0.0017
+          },
+          {
+            "C": 16.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9956,
+            "std": 0.0018
+          },
+          {
+            "C": 1.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9955,
+            "std": 0.0015
+          },
+          {
+            "C": 4.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9955,
+            "std": 0.0016
+          },
+          {
+            "C": 16.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9955,
+            "std": 0.0018
+          },
+          {
+            "C": 32.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9955,
+            "std": 0.0018
+          },
+          {
+            "C": 8.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9953,
+            "std": 0.002
+          },
+          {
+            "C": 1.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9951,
+            "std": 0.0013
+          },
+          {
+            "C": 2.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9951,
+            "std": 0.0017
+          }
+        ]
+      },
+      "diets": {
+        "best_params": {
+          "C": 32.0,
+          "ngram_range": [
+            2,
+            4
+          ]
+        },
+        "best_cv_f1": 0.998,
+        "configs": 18,
+        "folds": 5,
+        "table": [
+          {
+            "C": 32.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.998,
+            "std": 0.0013
+          },
+          {
+            "C": 16.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9979,
+            "std": 0.0011
+          },
+          {
+            "C": 32.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9979,
+            "std": 0.0011
+          },
+          {
+            "C": 8.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.9977,
+            "std": 0.0011
+          },
+          {
+            "C": 8.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9977,
+            "std": 0.0014
+          },
+          {
+            "C": 16.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.9977,
+            "std": 0.0011
+          },
+          {
+            "C": 4.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.9976,
+            "std": 0.001
+          },
+          {
+            "C": 4.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9976,
+            "std": 0.0014
+          },
+          {
+            "C": 16.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9976,
+            "std": 0.0011
+          },
+          {
+            "C": 4.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9975,
+            "std": 0.0011
+          },
+          {
+            "C": 8.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9975,
+            "std": 0.0011
+          },
+          {
+            "C": 2.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.9973,
+            "std": 0.0009
+          },
+          {
+            "C": 32.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9973,
+            "std": 0.0013
+          },
+          {
+            "C": 2.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9972,
+            "std": 0.0012
+          },
+          {
+            "C": 2.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9972,
+            "std": 0.0012
+          },
+          {
+            "C": 1.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.9967,
+            "std": 0.0014
+          },
+          {
+            "C": 1.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9967,
+            "std": 0.001
+          },
+          {
+            "C": 1.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9967,
+            "std": 0.001
+          }
+        ]
+      },
+      "prefs": {
+        "best_params": {
+          "C": 32.0,
+          "ngram_range": [
+            2,
+            4
+          ]
+        },
+        "best_cv_f1": 0.9963,
+        "configs": 18,
+        "folds": 5,
+        "table": [
+          {
+            "C": 32.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.9963,
+            "std": 0.0011
+          },
+          {
+            "C": 16.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.9962,
+            "std": 0.0013
+          },
+          {
+            "C": 32.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9962,
+            "std": 0.001
+          },
+          {
+            "C": 1.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.996,
+            "std": 0.0013
+          },
+          {
+            "C": 2.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.996,
+            "std": 0.0013
+          },
+          {
+            "C": 4.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.996,
+            "std": 0.0013
+          },
+          {
+            "C": 8.0,
+            "char_ngrams": [
+              2,
+              4
+            ],
+            "cv_f1": 0.996,
+            "std": 0.0013
+          },
+          {
+            "C": 8.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.996,
+            "std": 0.0009
+          },
+          {
+            "C": 16.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9958,
+            "std": 0.0007
+          },
+          {
+            "C": 1.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9955,
+            "std": 0.0014
+          },
+          {
+            "C": 2.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9955,
+            "std": 0.0014
+          },
+          {
+            "C": 4.0,
+            "char_ngrams": [
+              2,
+              5
+            ],
+            "cv_f1": 0.9955,
+            "std": 0.0014
+          },
+          {
+            "C": 2.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9949,
+            "std": 0.0013
+          },
+          {
+            "C": 1.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9947,
+            "std": 0.0011
+          },
+          {
+            "C": 4.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9947,
+            "std": 0.0011
+          },
+          {
+            "C": 8.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9947,
+            "std": 0.0011
+          },
+          {
+            "C": 16.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9947,
+            "std": 0.0011
+          },
+          {
+            "C": 32.0,
+            "char_ngrams": [
+              1,
+              6
+            ],
+            "cv_f1": 0.9947,
+            "std": 0.0011
+          }
+        ]
+      }
+    }
+  },
+  "ranker": {
+    "dataset": {
+      "sessions": 1524,
+      "rows": 28982,
+      "train_sessions": 1222,
+      "test_sessions": 302,
+      "train_users": 320,
+      "test_users": 80,
+      "train_rows_total": 23205
+    },
+    "params": {
+      "n_estimators": 300,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "min_samples_leaf": 80
+    },
+    "tuning": {
+      "best_params": {
+        "n_estimators": 300,
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "min_samples_leaf": 80
+      },
+      "best_cv_ndcg@5": 0.6119,
+      "configs": 16,
+      "folds": 4,
+      "sessions": 1222,
+      "table": [
+        {
+          "n_estimators": 300,
+          "max_depth": 3,
+          "learning_rate": 0.05,
+          "min_samples_leaf": 80,
+          "cv_ndcg@5": 0.6119,
+          "std": 0.013
+        },
+        {
+          "n_estimators": 300,
+          "max_depth": 3,
+          "learning_rate": 0.05,
+          "min_samples_leaf": 20,
+          "cv_ndcg@5": 0.6089,
+          "std": 0.0111
+        },
+        {
+          "n_estimators": 300,
+          "max_depth": 3,
+          "learning_rate": 0.1,
+          "min_samples_leaf": 80,
+          "cv_ndcg@5": 0.6084,
+          "std": 0.0161
+        },
+        {
+          "n_estimators": 600,
+          "max_depth": 3,
+          "learning_rate": 0.05,
+          "min_samples_leaf": 80,
+          "cv_ndcg@5": 0.6076,
+          "std": 0.0125
+        },
+        {
+          "n_estimators": 600,
+          "max_depth": 3,
+          "learning_rate": 0.05,
+          "min_samples_leaf": 20,
+          "cv_ndcg@5": 0.6053,
+          "std": 0.0126
+        },
+        {
+          "n_estimators": 300,
+          "max_depth": 5,
+          "learning_rate": 0.05,
+          "min_samples_leaf": 20,
+          "cv_ndcg@5": 0.6047,
+          "std": 0.0129
+        },
+        {
+          "n_estimators": 300,
+          "max_depth": 3,
+          "learning_rate": 0.1,
+          "min_samples_leaf": 20,
+          "cv_ndcg@5": 0.6033,
+          "std": 0.0126
+        },
+        {
+          "n_estimators": 300,
+          "max_depth": 5,
+          "learning_rate": 0.05,
+          "min_samples_leaf": 80,
+          "cv_ndcg@5": 0.6033,
+          "std": 0.0141
+        },
+        {
+          "n_estimators": 600,
+          "max_depth": 3,
+          "learning_rate": 0.1,
+          "min_samples_leaf": 80,
+          "cv_ndcg@5": 0.6025,
+          "std": 0.018
+        },
+        {
+          "n_estimators": 600,
+          "max_depth": 5,
+          "learning_rate": 0.05,
+          "min_samples_leaf": 80,
+          "cv_ndcg@5": 0.6006,
+          "std": 0.0183
+        },
+        {
+          "n_estimators": 600,
+          "max_depth": 5,
+          "learning_rate": 0.05,
+          "min_samples_leaf": 20,
+          "cv_ndcg@5": 0.5994,
+          "std": 0.0146
+        },
+        {
+          "n_estimators": 300,
+          "max_depth": 5,
+          "learning_rate": 0.1,
+          "min_samples_leaf": 80,
+          "cv_ndcg@5": 0.5977,
+          "std": 0.0189
+        },
+        {
+          "n_estimators": 600,
+          "max_depth": 3,
+          "learning_rate": 0.1,
+          "min_samples_leaf": 20,
+          "cv_ndcg@5": 0.597,
+          "std": 0.0161
+        },
+        {
+          "n_estimators": 300,
+          "max_depth": 5,
+          "learning_rate": 0.1,
+          "min_samples_leaf": 20,
+          "cv_ndcg@5": 0.5959,
+          "std": 0.016
+        },
+        {
+          "n_estimators": 600,
+          "max_depth": 5,
+          "learning_rate": 0.1,
+          "min_samples_leaf": 80,
+          "cv_ndcg@5": 0.5947,
+          "std": 0.0185
+        },
+        {
+          "n_estimators": 600,
+          "max_depth": 5,
+          "learning_rate": 0.1,
+          "min_samples_leaf": 20,
+          "cv_ndcg@5": 0.5872,
+          "std": 0.0138
+        }
+      ]
+    },
+    "test": {
+      "all": {
+        "baseline": {
+          "ndcg@3": 0.5071,
+          "precision@3": 0.4492,
+          "ndcg@5": 0.5646,
+          "precision@5": 0.3616,
+          "mrr": 0.4731,
+          "queries": 302
+        },
+        "gbrt": {
+          "ndcg@3": 0.5955,
+          "precision@3": 0.5265,
+          "ndcg@5": 0.6441,
+          "precision@5": 0.4079,
+          "mrr": 0.5404,
+          "queries": 302
+        },
+        "ridge": {
+          "ndcg@3": 0.5718,
+          "precision@3": 0.511,
+          "ndcg@5": 0.6239,
+          "precision@5": 0.3947,
+          "mrr": 0.5153,
+          "queries": 302
+        }
+      },
+      "with_history": {
+        "baseline": {
+          "ndcg@3": 0.505,
+          "precision@3": 0.444,
+          "ndcg@5": 0.5662,
+          "precision@5": 0.3637,
+          "mrr": 0.4757,
+          "queries": 226
+        },
+        "gbrt": {
+          "ndcg@3": 0.6294,
+          "precision@3": 0.5575,
+          "ndcg@5": 0.6709,
+          "precision@5": 0.4221,
+          "mrr": 0.5748,
+          "queries": 226
+        },
+        "ridge": {
+          "ndcg@3": 0.5908,
+          "precision@3": 0.5236,
+          "ndcg@5": 0.6491,
+          "precision@5": 0.4106,
+          "mrr": 0.5356,
+          "queries": 226
+        }
+      },
+      "cold_start": {
+        "baseline": {
+          "ndcg@3": 0.5133,
+          "precision@3": 0.4649,
+          "ndcg@5": 0.5596,
+          "precision@5": 0.3553,
+          "mrr": 0.4654,
+          "queries": 76
+        },
+        "gbrt": {
+          "ndcg@3": 0.4947,
+          "precision@3": 0.4342,
+          "ndcg@5": 0.5644,
+          "precision@5": 0.3658,
+          "mrr": 0.4379,
+          "queries": 76
+        },
+        "ridge": {
+          "ndcg@3": 0.5151,
+          "precision@3": 0.4737,
+          "ndcg@5": 0.549,
+          "precision@5": 0.3474,
+          "mrr": 0.4548,
+          "queries": 76
+        }
+      },
+      "production_top8": {
+        "baseline": {
+          "ndcg@3": 0.5071,
+          "precision@3": 0.4492,
+          "ndcg@5": 0.5646,
+          "precision@5": 0.3616,
+          "mrr": 0.4731,
+          "queries": 302
+        },
+        "blend": {
+          "ndcg@3": 0.5683,
+          "precision@3": 0.5022,
+          "ndcg@5": 0.6124,
+          "precision@5": 0.3848,
+          "mrr": 0.5203,
+          "queries": 302
+        }
+      }
+    },
+    "feature_importances": [
+      {
+        "feature": "det_gap",
+        "label": "Порівняно з іншими варіантами",
+        "importance": 0.2757
+      },
+      {
+        "feature": "requested_share",
+        "label": "Продукти із запиту",
+        "importance": 0.2494
+      },
+      {
+        "feature": "category_affinity",
+        "label": "Улюблені категорії",
+        "importance": 0.1482
+      },
+      {
+        "feature": "total_time",
+        "label": "Тривалість",
+        "importance": 0.0455
+      },
+      {
+        "feature": "time_ratio",
+        "label": "Час відносно ліміту",
+        "importance": 0.0425
+      },
+      {
+        "feature": "cooked",
+        "label": "Вже готували",
+        "importance": 0.0385
+      },
+      {
+        "feature": "ingredient_affinity",
+        "label": "Схожість на ваші вподобання",
+        "importance": 0.0371
+      },
+      {
+        "feature": "favorite",
+        "label": "У збережених",
+        "importance": 0.0348
+      },
+      {
+        "feature": "history_size",
+        "label": "Обсяг історії",
+        "importance": 0.0289
+      },
+      {
+        "feature": "det_score",
+        "label": "Базовий бал SmartRecipe",
+        "importance": 0.028
+      },
+      {
+        "feature": "coverage",
+        "label": "Наявність продуктів",
+        "importance": 0.0191
+      },
+      {
+        "feature": "expiring_used",
+        "label": "Продукти, що псуються",
+        "importance": 0.0159
+      },
+      {
+        "feature": "category_match",
+        "label": "Тип страви",
+        "importance": 0.015
+      },
+      {
+        "feature": "relevance",
+        "label": "Відповідність запиту",
+        "importance": 0.0093
+      },
+      {
+        "feature": "missing_count",
+        "label": "Що докупити",
+        "importance": 0.0074
+      },
+      {
+        "feature": "pref_share",
+        "label": "Побажання",
+        "importance": 0.0032
+      },
+      {
+        "feature": "difficulty",
+        "label": "Складність",
+        "importance": 0.0009
+      },
+      {
+        "feature": "dismissed",
+        "label": "Позначено «не цікаво»",
+        "importance": 0.0007
+      }
+    ],
+    "production": {
+      "top_n": 8,
+      "blend": 0.5
+    }
+  }
+}

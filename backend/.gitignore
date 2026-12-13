@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+staticfiles/
+*.sqlite3
+# downloaded third-party datasets (see README: Food.com from Kaggle)
+ml_data/
