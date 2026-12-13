@@ -1,161 +1,167 @@
 # SmartRecipe
 
-**Development of a Cross-Platform Intelligent Recipe Recommendation System Based on Available Ingredients and Dietary Restrictions** (university coursework).
+Кросплатформна інтелектуальна система рекомендації рецептів на основі наявних інгредієнтів та дієтичних обмежень.
 
-SmartRecipe is an iOS-first mobile app (Expo / React Native, also runs on Android) with a Django REST backend. Users keep a virtual kitchen inventory, set dietary restrictions and allergies, and ask for recipes in Ukrainian ("Хочу щось ситне на вечерю без молочних продуктів, до 30 хвилин"). SmartRecipe's **own machine-learning models** (trained in Python with scikit-learn, no paid API) understand the request, rank the recipes with the user's history and explain the order. A **deterministic validation layer** has the final say on allergens, dietary rules and ingredient availability. Also: similar recipes, diet-safe ingredient substitutions and a weekly meal planner with a combined shopping list. OpenAI remains an optional provider.
+Курсова робота студента групи ФеІ-32с Алієва Я. А. (Львівський національний університет імені Івана Франка, кафедра системного проектування, науковий керівник — доц. Мисюк Р. В.), 2026 р.
+
+Репозиторій: https://github.com/Yagub007/SmartRecipe
+
+## Опис
+
+SmartRecipe — мобільний застосунок для iOS та Android (Expo / React Native) із серверною частиною на Django REST Framework і PostgreSQL. Користувач веде віртуальну кухню (продукти з кількістю й терміном придатності), задає дієти, непереносимості, алергії та виключені продукти й описує бажану страву українською мовою, наприклад: «Хочу щось ситне на вечерю без молочних продуктів, до 30 хвилин».
+
+Рецепти добираються в три кроки:
+
+1. Детермінований шар дієтичної безпеки (`backend/apps/catalog/dietary.py`) відкидає рецепти, що порушують обмеження. Рішення ухвалюється лише за явними зв’язками «інгредієнт → алерген» і «інгредієнт → походження».
+2. Пояснювана формула оцінювання (`backend/apps/recommendations/scoring.py`) рахує базову оцінку S з компонент «відповідність запиту», «наявність продуктів», «час», «історія», «свіжість».
+3. Моделі машинного навчання (scikit-learn, працюють на сервері без зовнішніх API) розуміють запит (TF-IDF + логістична регресія) і впорядковують рецепти (градієнтний бустинг дерев). Пояснення формуються з внесків ознак.
+
+Додатково: схожі рецепти (TF-IDF + косинусна подібність), безпечні заміни інгредієнтів, тижневий план харчування зі зведеним списком покупок, обране, історія запитів, сторінка «Аналітика ML».
+
+## Технології
+
+| Частина | Технології |
+|---|---|
+| Сервер | Python 3.12+, Django 5.2, Django REST Framework 3.18, SimpleJWT, PostgreSQL 14+, Pydantic |
+| Машинне навчання | scikit-learn 1.9, NumPy, SciPy, joblib |
+| Мобільний застосунок | Expo SDK 58, React Native 0.88, TypeScript, Expo Router, TanStack Query, React Hook Form + Zod, expo-secure-store |
+| Тестування | pytest, pytest-django (222 тести), TypeScript compiler, ESLint |
+
+## Структура проєкту
 
 ```
 SmartRecipe/
-├── backend/   Django 5.2 + DRF + PostgreSQL + JWT + own ML models (scikit-learn) + optional LLM (pytest)
-├── mobile/    Expo SDK 58, Expo Router, TanStack Query, RHF + Zod, SecureStore
-└── docs/      ARCHITECTURE.md: architecture, data model, algorithm, formulas, tests
+├── README.md               цей файл
+├── README.en.md            англомовна версія інструкції
+├── docs/ARCHITECTURE.md    технічний опис: архітектура, модель даних, формули, метрики
+├── backend/                серверна частина (Django)
+│   ├── apps/accounts       користувачі, JWT, обмеження, виключені продукти
+│   ├── apps/catalog        інгредієнти, рецепти, алергени, заміни, dietary.py
+│   ├── apps/pantry         віртуальна кухня, список покупок
+│   ├── apps/recommendations розбір запиту, оцінювання, конвеєр, пакет ml/
+│   ├── apps/planner        тижневий план харчування
+│   ├── config/settings     налаштування dev / prod / test
+│   ├── ml_artifacts/       натреновані моделі (smartrecipe_ml_v2.joblib + метрики)
+│   └── tests/              автоматизовані тести
+└── mobile/                 мобільний застосунок (Expo / React Native)
+    └── src/                екрани (src/app), компоненти, API-клієнт, тема
 ```
 
-See **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** for the technical write-up.
+## Вимоги
 
----
+- macOS, Linux або Windows;
+- Python 3.12 або новіший;
+- PostgreSQL 14 або новіший (локально або через Docker);
+- Node.js 22.13 або новіший і npm;
+- для запуску на телефоні — застосунок Expo Go (SDK 58) на iPhone або Android у тій самій мережі Wi-Fi, що й комп’ютер.
 
-## Requirements (macOS)
+## Встановлення та запуск
 
-| Tool | Version |
-|---|---|
-| Python | 3.12+ (tested with 3.14) |
-| PostgreSQL | 14+ (local install **or** Docker) |
-| Node.js | **22.13+**. React Native 0.88 requires it. Node 20 gives engine warnings and can crash the web dev server. |
-| iPhone | Expo Go app for SDK 58, on the same Wi-Fi as the Mac |
-
-## 1. Backend
+### 1. Серверна частина
 
 ```bash
 cd backend
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-cp .env.example .env            # then edit DATABASE_URL
+cp .env.example .env
 ```
 
-Database: use **either** Docker…
+У файлі `.env` вкажіть рядок підключення до бази даних `DATABASE_URL`. Базу даних можна запустити через Docker:
 
 ```bash
-docker compose up -d            # PostgreSQL on localhost:5433 (matches .env.example)
+docker compose up -d
 ```
 
-…**or** a local PostgreSQL:
+або створити локально:
 
 ```bash
-createdb smartrecipe            # and set DATABASE_URL=postgres://<you>@localhost:5432/smartrecipe
+createdb smartrecipe
 ```
 
-Migrate, seed the curated catalog (63 ingredients, 11 restrictions, 31 recipes, 67 substitutions), train the models, then run the server on all interfaces so the phone can reach it:
+Далі створіть таблиці, заповніть каталог (63 інгредієнти, 11 обмежень, 31 рецепт, 67 замін, демо-користувач), за потреби перенавчіть моделі та запустіть сервер:
 
 ```bash
 .venv/bin/python manage.py migrate
-.venv/bin/python manage.py seed_data --demo-user      # demo@smartrecipe.local / SmartRecipe2026!
-.venv/bin/python manage.py train_models               # own ML models (a few minutes), prints the evaluation tables
+.venv/bin/python manage.py seed_data --demo-user
+.venv/bin/python manage.py train_models
 .venv/bin/python manage.py runserver 0.0.0.0:8000
 ```
 
-Optional: `.venv/bin/python manage.py createsuperuser`, then open the admin at http://localhost:8000/admin/.
+Демо-користувач: `demo@smartrecipe.local`, пароль `SmartRecipe2026!`. Панель адміністратора доступна за адресою http://localhost:8000/admin/ після команди `manage.py createsuperuser`.
 
-### Tests
+Натреновані моделі вже додано в `backend/ml_artifacts/`, тому крок `train_models` можна пропустити. Повне навчання триває близько 5 хвилин; швидкий режим — `train_models --quick`.
 
-```bash
-cd backend && .venv/bin/pytest          # 222 tests; trains its own small model, the LLM is always mocked, no API key needed
-```
-
-## 2. Mobile app (iOS)
+### 2. Мобільний застосунок
 
 ```bash
 cd mobile
 npm install
 cp .env.example .env
-# Put your Mac's LAN IP in .env (find it with: ipconfig getifaddr en0)
-#   EXPO_PUBLIC_API_URL=http://192.168.0.101:8000/api
 npx expo start
 ```
 
-Scan the QR code with the iPhone camera to open the app in Expo Go. The phone and the Mac must be on the same Wi-Fi. If `EXPO_PUBLIC_API_URL` is not set, development builds fall back to the Metro host's LAN IP on port 8000 and log a warning. The app never uses a hardcoded `localhost`.
+У файлі `mobile/.env` вкажіть адресу сервера, доступну з телефону (IP-адресу комп’ютера в локальній мережі, не localhost), наприклад `EXPO_PUBLIC_API_URL=http://192.168.0.101:8000/api`. IP-адресу на macOS можна дізнатися командою `ipconfig getifaddr en0`. Відскануйте QR-код камерою телефону, щоб відкрити застосунок в Expo Go. Вебверсія не підтримується.
 
-Checks:
+## Змінні середовища
+
+| Змінна | Призначення |
+|---|---|
+| `DATABASE_URL` | рядок підключення до PostgreSQL |
+| `DJANGO_SECRET_KEY` | секретний ключ Django (обов’язково змінити в продакшені) |
+| `DJANGO_SETTINGS_MODULE` | `config.settings.dev` локально, `config.settings.prod` у продакшені |
+| `LLM_PROVIDER` | `local` — моделі SmartRecipe (типово), `openai` — необов’язковий зовнішній провайдер, `mock` — демо-режим, `none` — лише детермінований алгоритм |
+| `ML_MODEL_PATH` | шлях до файлу моделі, типово `ml_artifacts/smartrecipe_ml_v2.joblib` |
+| `ML_RANK_BLEND` | вага моделі ранжування в остаточній оцінці, типово 0.5 |
+| `ML_INTENT_THRESHOLD` | поріг імовірності класифікатора запитів, типово 0.5 |
+| `OPENAI_API_KEY`, `OPENAI_MODEL` | лише для `LLM_PROVIDER=openai` |
+| `EXPO_PUBLIC_API_URL` | (mobile/.env) адреса сервера для мобільного застосунку |
+
+## Тестування
 
 ```bash
+cd backend
+.venv/bin/pytest
+```
+
+Очікуваний результат: `222 passed`. Тести не потребують ключів API і не залежать від файлу натренованої моделі.
+
+Перевірка мобільного коду:
+
+```bash
+cd mobile
 npx tsc --noEmit
 npx eslint src
 ```
 
-## Environment variables you must set
-
-**backend/.env**
-
-| Variable | Purpose |
-|---|---|
-| `DATABASE_URL` | PostgreSQL connection string |
-| `DJANGO_SECRET_KEY` | Long random string (required in production) |
-| `LLM_PROVIDER` | `local` (default: own ML models, offline) · `openai` (optional) · `mock` (offline demo, labelled "Демо-режим") · `none` (deterministic only) |
-| `ML_MODEL_PATH` | Model file. Default `ml_artifacts/smartrecipe_ml_v2.joblib` (written by `train_models`). |
-| `ML_RANK_BLEND` | Weight of the ML ranking in the final score, default `0.5` (the deterministic score keeps the rest). |
-| `ML_INTENT_THRESHOLD` | Probability threshold of the query classifier, default `0.5`. |
-| `ML_DATA_DIR` | Third-party training data folder, default `backend/ml_data` (Food.com files in `foodcom/`). |
-| `OPENAI_API_KEY`, `OPENAI_MODEL` | Only for `LLM_PROVIDER=openai`. |
-| `DJANGO_SETTINGS_MODULE` | `config.settings.dev` locally, `config.settings.prod` in production |
-
-Optional: `OPENAI_BASE_URL`, `LLM_TIMEOUT_SECONDS` (25), `LLM_MAX_RETRIES` (2), `LLM_CACHE_TTL_SECONDS` (3600), `JWT_ACCESS_MINUTES`, `JWT_REFRESH_DAYS`, `THROTTLE_RECOMMENDATIONS` (`30/hour`).
-
-**mobile/.env**
-
-| Variable | Purpose |
-|---|---|
-| `EXPO_PUBLIC_API_URL` | Public backend address reachable from the phone, e.g. `http://192.168.0.101:8000/api` |
-
-The LLM key lives only in the backend environment. The mobile app never receives it.
-
-## Own ML models
-
-`LLM_PROVIDER=local` is the default. Train (or retrain after changing the catalog):
+## Навчання моделей
 
 ```bash
 cd backend
-.venv/bin/python manage.py train_models                 # seed 42; --seed, --users, --sessions, --augmented, --output
+.venv/bin/python manage.py train_models            # повний режим: підбір гіперпараметрів, ~5 хв
+.venv/bin/python manage.py train_models --quick    # швидкий режим, ~10 с
 ```
 
-### Real training data (Food.com, optional but recommended)
+Команда друкує таблиці метрик і записує `ml_artifacts/smartrecipe_ml_v2.joblib` та `smartrecipe_ml_v2.metrics.json`. Набір Food.com (Kaggle) не постачається з проєктом; якщо покласти файли `RAW_recipes.csv` і `RAW_interactions.csv` у `backend/ml_data/foodcom/`, команда автоматично додасть навчання та оцінку на реальних користувачах.
 
-The ranker can learn from **real users**: the Food.com «Recipes and User Interactions» dataset
-(Majumder et al., EMNLP 2019 — 231 637 recipes, ~1.1 M ratings). It is not redistributed with the project; download it with your
-Kaggle account from https://www.kaggle.com/datasets/shuyangli94/food-com-recipes-and-user-interactions and put the two files here:
+## Основні кінцеві точки API
 
-```
-backend/ml_data/foodcom/RAW_recipes.csv
-backend/ml_data/foodcom/RAW_interactions.csv
-```
+Усі шляхи мають префікс `/api/` і, крім входу та реєстрації, потребують заголовка `Authorization: Bearer <access-токен>`.
 
-(`ml_data/` is git-ignored.) `train_models` picks them up automatically and adds a «real users» evaluation (random, popularity,
-model trained without real data, final model). Without the files the ranker is trained on the simulated dataset only.
+| Метод | Шлях | Призначення |
+|---|---|---|
+| POST | `auth/register/`, `auth/login/`, `auth/refresh/` | реєстрація, вхід, оновлення токена |
+| GET, PUT | `users/restrictions/` | дієтичні обмеження |
+| GET, POST | `pantry/` | віртуальна кухня |
+| GET | `recipes/`, `recipes/{id}/` | каталог рецептів |
+| GET | `recipes/{id}/similar/`, `recipes/{id}/substitutions/` | схожі рецепти, безпечні заміни |
+| POST | `recommendations/` | підбір рецептів за запитом |
+| GET | `recommendations/ml-metrics/` | метрики моделей |
+| GET, POST | `meal-plan/`, `meal-plan/generate/`, `meal-plan/shopping-list/` | план харчування і список покупок |
 
-Training modes:
+Повний перелік — у `docs/ARCHITECTURE.md`, розділ 8.
 
-```bash
-.venv/bin/python manage.py train_models            # full: CV grid searches, 6 000 queries, 400 simulated + up to 6 000 real users (minutes)
-.venv/bin/python manage.py train_models --quick    # fixed hyper-parameters, small data (seconds)
-.venv/bin/python manage.py train_models --foodcom-users 15000 --jobs 4   # more real users / fewer CPU workers
-```
+## Обмеження
 
-This trains the Ukrainian query classifier and the learning-to-rank model, compares them with the rule parser and the deterministic
-score, prints the tables and writes `ml_artifacts/smartrecipe_ml_v2.joblib` + `.metrics.json` and the datasets in
-`apps/recommendations/ml/data/generated/`. Check: `GET /api/recommendations/llm-status/` returns `"provider": "local", "status": "ready"`;
-the metrics are at `GET /api/recommendations/ml-metrics/` and on the «Аналітика ML» screen (Профіль → Аналітика ML).
-
-Without the model file (or with an incompatible one) everything still works with the deterministic algorithm, and the app says
-«ML-моделі ще не натреновано». Details, datasets and results: [docs/ARCHITECTURE.md §11](docs/ARCHITECTURE.md).
-
-Optional OpenAI: set `LLM_PROVIDER=openai` and `OPENAI_API_KEY=sk-...` in `backend/.env`, then restart `runserver`.
-
-## Known limitations
-
-- The seed catalog is deliberately small and curated (29 recipes). Allergen data is modelled on typical plain products. Processed products (bread, mayonnaise, soy sauce, pickles, tahini) are marked as having *incomplete* allergen data, so the app shows them as "не перевірено".
-- 26 of 31 recipes have a bundled, licensed Wikimedia Commons photo (attribution on the recipe screen). The other 5 had no faithful photo and use a minimal fallback rather than a picture of another dish. `image_url` is still supported for new recipes.
-- Nutrition values are not shown because none are verified (`nutrition_verified=False`).
-- SmartRecipe has no real usage logs of its own. The ranker learns taste from real Food.com users (when the Kaggle files are present) and request/pantry trade-offs from a simulated dataset; Food.com is English and US-centric, so only language-independent features (category and ingredient affinity, time, difficulty, history) are transferred. The Ukrainian query classifier is trained on hand-written + generated queries, because no public Ukrainian dataset with these labels exists.
-- The local ML provider does not generate new recipes; generation is only available with `LLM_PROVIDER=openai`.
-- AI-generated ideas live in memory on the device until saved. Saving is refused when any ingredient could not be matched to the catalog.
-- The web target is not supported: the Expo web dev server ran out of memory during server-side rendering on Node 20. iOS and Android are the targets.
-- The recommendation response cache uses Django's local-memory cache (per process). Use Redis for multi-process production deployments.
+- Каталог невеликий і кураторський (31 рецепт); дані про алергени змодельовано для типових продуктів, перероблені продукти позначено як «не перевірено».
+- Модель ранжування навчено на симульованих взаємодіях, бо реальних журналів використання ще немає.
+- Застосунок не замінює консультацію лікаря: людям з алергією слід завжди перевіряти склад продуктів.
